@@ -8,7 +8,7 @@ _How to install and use various open-source and other tools on Windows, particul
 2. [Download][1] and install 1Password for Windows. Setup for your user account.
 3. Download and install Office 365 after logging into the [Office portal][2]. Make sure to sync One Drive and any Sharepoint or Groups you want access to. Since your machine is connected to Azure AD for the most part you won’t have to enter your password when accessing your Office 365 account in various apps.
 
-**_ On both Windows 10 and Azure VM Windows Server machines: _**
+**_On both Windows 10 and Azure VM Windows Server machines:_**
 
 > **Windows Server**
 > When wanting to install packages for every user on a Windows Server machine, issue these commands in the server administrator account. Alternatively when logged into a different administrator account, be sure to open a PowerShell Administrator window. Some tools, e.g. Github for Windows, still only install locally, so install individually for each user.
