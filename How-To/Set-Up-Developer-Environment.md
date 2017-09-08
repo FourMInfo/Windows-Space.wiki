@@ -43,7 +43,7 @@ CMD | C:\Windows\System32\cmd.exe
 8. [Download][10] and Install Visual Studio (one of the commercial editions if you have Bizspark or a paid MSDN subscription). In the installation setup, check the _Azure Development, Python Development, Data Storage and Processing, Data Science and Analytical Applications and .Net Core Cross Platform Development _ options. Make sure the Anaconda Python 64-bit is checked in the right-panel with the detailed options. You can choose whatever else you are interested in, but it takes a long time to download and install and uses up a great deal of disk space. These options will install R and a dev version of MS SQL Server. 
 9. [Download][11] and install R Studio.
 10. [Download][12] and Install the Azul Zulu version of OpenJDK Java.
-11. Download and install the latest version of `wget 64-bit`. Move it to the directory `C:\Program Files\Git\mingw64\bin` after you install git, so it can be called directly from `git-bash`.
+11. Download and install the latest version of `wget 64-bit`. Move it to the directory `C:\Program Files\Git\mingw64\bin`, so it can be called directly from `git-bash`.
 12. In Bash, run the following commands so you can have a shared directory for data files you can use in both WSL and Windows:
 	```
 	sudo mkdir /mnt/c/Data
