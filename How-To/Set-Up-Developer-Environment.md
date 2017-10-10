@@ -12,15 +12,15 @@ _How to install and use various open-source and other tools on Windows, particul
 
 > **Windows Server**
 > 
-> When wanting to install packages for every user on a Windows Server machine, issue these commands in the server administrator account (your AD accounts shouldn’t be set as administrator). Some tools, e.g. _Github for Windows, _ still only install locally, so install individually for each user.
+> When wanting to install packages for every user on a Windows Server machine, issue these commands in the server administrator account (your AD accounts shouldn’t be set as administrator). Some tools, e.g. _Github for Windows,_ still only install locally, so install individually for each user. Also, when using [DevTest Labs on Azure][3], the _artifacts_ option allows you to install many of the packages listed below when configuring a new server. So skip the install step and go straight to the configuration instructions.
 
-1. Install [Chocolatey][3] package manager. Then install a few useful packages in _PowerShell_ administrator:
+1. Install [Chocolatey][4] package manager. Then install a few useful packages in _PowerShell_ administrator:
 	```
 	choco update chocolatey # make sure you have latest version
 	choco install consolez
 	choco install firacode # Nice code font for VS Code and IntelliJ
 	```
-2. Install the latest version of [Git Credential Manager][4] (GCM) from _Github_ . Besides GCM this installs _Git for Windows_ and all related tools, including a bash shell. Be careful if you want to modify the default choices. We suggest working with the _bash_ shell and not _PowerShell_ for consistency. Set up Windows for using _git_ and _Github_ following the instructions [here][5].
+2. Install the latest version of [Git Credential Manager][5] (GCM) from _Github_ . Besides GCM this installs _Git for Windows_ and all related tools, including a bash shell. Be careful if you want to modify the default choices. We suggest working with the _bash_ shell and not _PowerShell_ for consistency. Set up Windows for using _git_ and _Github_ following the instructions [here][6].
 3. Now that _git_ and the _bash_ shell are installed, you can add them as alternative tabs for _ConsoleZ_. Go to **Edit-\> Tabs** and create a tab for each alternative. Here are a list of paths for each of the different types of shells:
 
 Shell | Windows Path
@@ -32,16 +32,16 @@ Git CMD | C:\Program Files\Git\git-cmd.exe
 CMD | C:\Windows\System32\cmd.exe
 
 4. Go to **Settings** and search for _Turn Windows Features On and Off_. Check the _Windows Subsytem for Linux_ and hit **OK**. Restart Windows. Then go to the Windows store and download the Ubuntu application. Once its downloaded, start it up and do the initial set up. Once you’ve defined a username and password you can set it up like any other Ubuntu Linux machine.
-5. [Install VS Code][6] and set it up following the instructions [here][7].
+5. [Install VS Code][7] and set it up following the instructions [here][8].
 6. Install _Azure CLI 2.0_. There are two alternative ways of doing this. We recommend the first since then you can be sure you 
 	1. Using _Python pip_:
 		```
 		pip install --pre azure # install python azure sdk NB: this is still considered "pre-release"
 		pip install azure-cli # install azure cli 2.0 (npt as user!)
 		```
-	2. Using an [MSI][8]
-7. Install [Azure PowerShell][9] cmdlets.
-8. Download and install the latest version of _Anaconda Python_. It includes _Jupyter_ Notebook (although you can also use Azure Notebook instead). Start up _cmd.exe_ console (NB: it does not work in _PowerShell_) to do the _Conda_ test drive and initial set up below. You can also do this stuff in the gui _Conda_ navigator :
+	2. Using an [MSI][9]
+7. Install [Azure PowerShell][10] cmdlets.
+8. Download and install the latest version of \_Anaconda Python_. It includes _Jupyter\_ Notebook (although you can also use Azure Notebook instead). Start up \_cmd.exe\_ console (NB: it does not work in \_PowerShell_) to do the \_Conda_ test drive and initial set up below. You can also do this stuff in the gui _Conda_ navigator :
 	```
 	conda info   # check versionconda update conda # update to latest version
 	conda update --help # test the help functionality
@@ -54,31 +54,32 @@ CMD | C:\Windows\System32\cmd.exe
 	pip install azure-cli # install azure cli 2.0 (npt as user!)
 	conda list # even though you install with pip you should still see all the azure libraries
 	```
-9. [Download][10] and install _Visual Studio_ (one of the commercial editions if you have Bizspark or a paid MSDN subscription). In the installation setup, check the _Azure Development, Python Development, Data Storage and Processing, Data Science and Analytical Applications and .Net Core Cross Platform Development_ options. Make sure the _Anaconda Python 64-bit_ is checked in the right-panel with the detailed options. You can choose whatever else you are interested in, but it takes a long time to download and install and uses up a great deal of disk space. These options will install _Microsoft R Client_ and a dev version of _MS SQL Server_. 
-10. The “traditional” R developer tool chain is based on _C_, _make_ and other ancient _Unix_ tools. It's a pain to install and in any case it is [currently in flux][11]. Microsoft is moving _R_  development and deployment in a totally new direction. Their [Machine Learning Services][12] is part of _SQL Server 2017_ and can be either integrated with _SQL Server _or used as a standalone Machine Learning server.  They manages R packages in a completely different way and with them it’s best to use _Visual Studio_ or _Code_  to develop and deploy _R_. For that reason, we don’t recommend using _RStudio_ on Windows anymore. If you need to, we recommend doing traditional _R_ package development on Mac or Linux. 
-11. [Download][13] and Install the Azul Zulu version of OpenJDK Java.
+9. [Download][11] and install _Visual Studio_ (one of the commercial editions if you have Bizspark or a paid MSDN subscription). In the installation setup, check the _Azure Development, Python Development, Data Storage and Processing, Data Science and Analytical Applications and .Net Core Cross Platform Development_ options. Make sure the _Anaconda Python 64-bit_ is checked in the right-panel with the detailed options. You can choose whatever else you are interested in, but it takes a long time to download and install and uses up a great deal of disk space. These options will install _Microsoft R Client_ and a dev version of _MS SQL Server_. 
+10. The “traditional” R developer tool chain is based on _C_, _make_ and other ancient _Unix_ tools. It's a pain to install and in any case it is [currently in flux][12]. Microsoft is moving _R_  development and deployment in a totally new direction. Their [Machine Learning Services][13] is part of _SQL Server 2017_ and can be either integrated with _SQL Server \_or used as a standalone Machine Learning server.  They manages R packages in a completely different way and with them it’s best to use _Visual Studio\_ or _Code_  to develop and deploy _R_. For that reason, we don’t recommend using _RStudio_ on Windows anymore. If you need to, we recommend doing traditional _R_ package development on Mac or Linux. 
+11. [Download][14] and Install the Azul Zulu version of OpenJDK Java.
 12. Download and install the latest version of `wget 64-bit`. Move it to the directory `C:\Program Files\Git\mingw64\bin`, so it can be called directly from `git-bash`.
 13. In the _bash_ shell, run the following commands so you can have a shared directory for data files you can use in both WSL and Windows:
 	```
 	sudo mkdir /mnt/c/Data
 	sudo chown <WLS user>:<WLS user> /mnt/c/Data
 	```
-14. Download the [latest version][14] of the _TeX Live_ installer. Open a PowerShell window in Administrator mode. Go to your _Download_ directory and run the installer. Leave the defaults checked to ensure it installs it for everyone on the server. Full details on _TeX Live_ can be found [here][15].
+14. Download the [latest version][15] of the _TeX Live_ installer. Open a PowerShell window in Administrator mode. Go to your \_Download\_ directory and run the installer. Leave the defaults checked to ensure it installs it for everyone on the server. Full details on _TeX Live_ can be found [here][16].
 
 ## Related Links
 
 Link | Description
 ---|---
-[Anaconda Python][16] | Anaconda Python Doco
-[Chocolatey][17] | Chocolatey Windows Package Manager
-[GCM][18] | Git Credential Manager for Windows
-[ConsoleZ][19] | Improved Windows Console
-[VS Code][20] | Visual Studio Code Doco
-[Azure CLI 2.0][21] | Azure CLI 2.0 Doco
-[Azure PowerShell][22] | Azure PowerShell Overview links
-[Machine Learning Services][23] | Machine Learning Services Doco
-[Zulu][24] | Azul Zulu Open Source Site
-[TeX Live][25] | TeX Live Doco
+[DevTest Labs][17] | Azure DevTest Labs Doco
+[Anaconda Python][18] | Anaconda Python Doco
+[Chocolatey][19] | Chocolatey Windows Package Manager
+[GCM][20] | Git Credential Manager for Windows
+[ConsoleZ][21] | Improved Windows Console
+[VS Code][22] | Visual Studio Code Doco
+[Azure CLI 2.0][23] | Azure CLI 2.0 Doco
+[Azure PowerShell][24] | Azure PowerShell Overview links
+[Machine Learning Services][25] | Machine Learning Services Doco
+[Zulu][26] | Azul Zulu Open Source Site
+[TeX Live][27] | TeX Live Doco
 
 
 
@@ -86,26 +87,28 @@ Link | Description
 
 [1]:	https://1password.com/downloads/
 [2]:	http://portal.office.com/
-[3]:	https://chocolatey.org/install#install-with-powershellexe
-[4]:	https://github.com/Microsoft/Git-Credential-Manager-for-Windows
-[5]:	https://github.com/FourMInfo/DevOps-Space/wiki/Git-and-Github
-[6]:	https://code.visualstudio.com/download
-[7]:	https://github.com/FourMInfo/DevOps-Space/wiki/VSCode
-[8]:	https://aka.ms/InstallAzureCliWindows
-[9]:	http://aka.ms/webpi-azps
-[10]:	https://my.visualstudio.com/
-[11]:	https://github.com/rwinlib/r-base#readme
-[12]:	https://docs.microsoft.com/en-us/sql/advanced-analytics/r/r-services
-[13]:	https://www.azul.com/downloads/zulu/zulu-windows/
-[14]:	http://mirror.ctan.org/systems/texlive/tlnet/install-tl-windows.exe
-[15]:	https://www.tug.org/texlive/windows.html
-[16]:	https://docs.continuum.io/anaconda/
-[17]:	https://chocolatey.org/
-[18]:	https://github.com/Microsoft/Git-Credential-Manager-for-Windows
-[19]:	https://github.com/cbucher/console
-[20]:	https://code.visualstudio.com/docs
-[21]:	https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest
-[22]:	https://azure.github.io/projects/clis/
-[23]:	https://docs.microsoft.com/en-us/sql/advanced-analytics/r/r-services
-[24]:	http://zulu.org/
-[25]:	https://www.tug.org/texlive/windows.html
+[3]:	https://docs.microsoft.com/en-us/azure/devtest-lab/
+[4]:	https://chocolatey.org/install#install-with-powershellexe
+[5]:	https://github.com/Microsoft/Git-Credential-Manager-for-Windows
+[6]:	https://github.com/FourMInfo/DevOps-Space/wiki/Git-and-Github
+[7]:	https://code.visualstudio.com/download
+[8]:	https://github.com/FourMInfo/DevOps-Space/wiki/VSCode
+[9]:	https://aka.ms/InstallAzureCliWindows
+[10]:	http://aka.ms/webpi-azps
+[11]:	https://my.visualstudio.com/
+[12]:	https://github.com/rwinlib/r-base#readme
+[13]:	https://docs.microsoft.com/en-us/sql/advanced-analytics/r/r-services
+[14]:	https://www.azul.com/downloads/zulu/zulu-windows/
+[15]:	http://mirror.ctan.org/systems/texlive/tlnet/install-tl-windows.exe
+[16]:	https://www.tug.org/texlive/windows.html
+[17]:	https://docs.microsoft.com/en-us/azure/devtest-lab/
+[18]:	https://docs.continuum.io/anaconda/
+[19]:	https://chocolatey.org/
+[20]:	https://github.com/Microsoft/Git-Credential-Manager-for-Windows
+[21]:	https://github.com/cbucher/console
+[22]:	https://code.visualstudio.com/docs
+[23]:	https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest
+[24]:	https://azure.github.io/projects/clis/
+[25]:	https://docs.microsoft.com/en-us/sql/advanced-analytics/r/r-services
+[26]:	http://zulu.org/
+[27]:	https://www.tug.org/texlive/windows.html
